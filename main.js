@@ -1,0 +1,50 @@
+import './style.css'
+import { Vector2 } from './src/Vector2';
+import { GameLoop } from './src/GameLoop';
+import { Main } from './src/objects/Main/Main';
+import { CaveLevel1 } from './src/levels/CaveLevel1';
+
+// Get the canvas to draw to
+const canvas = document.querySelector("#game-canvas");
+const ctx = canvas.getContext("2d");
+
+// Establish root scene
+const mainScene = new Main({
+  position: new Vector2(0,0)
+})
+//mainScene.setLevel(new OutdoorLevel1())
+mainScene.setLevel(new CaveLevel1())
+
+// establish update and draw loops
+const update = (delta) => {
+  mainScene.stepEntry(delta, mainScene)
+};
+const draw = () => {
+
+  // clear anything stale from canvas
+  ctx.clearRect(0,0, canvas.clientWidth, canvas.height);
+
+  // sky is drawn static, not main scene object
+  mainScene.drawBackground(ctx);
+
+  // Save current state (for camera offset)
+  ctx.save();
+
+  // offset by camera position
+  if (mainScene.camera){
+    ctx.translate(mainScene.camera.position.x, mainScene.camera.position.y);
+  }
+
+  // draw objects in the camera mounted scene
+  mainScene.draw(ctx, 0, 0);
+
+  // restore canvas to original state
+  ctx.restore();
+
+  // draw anything above game world
+  mainScene.drawForeground(ctx);
+}
+
+// Start Game loop
+const gameLoop = new GameLoop(update, draw);
+gameLoop.start()
