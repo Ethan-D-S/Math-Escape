@@ -7,11 +7,13 @@ import { Vector2 } from "../../Vector2";
 export class Inventory extends GameObject {
     constructor() {
         super({
+            // top left of screen
             position: new Vector2(0, 1)
         });
 
         // list of items w/ id
         this.nextId = 0;
+        // starting with 2 items for testing purposes
         this.items = [
             // TODO: probably should seed item ids with large random numbers, so that collisions are minimized
             {
@@ -24,7 +26,7 @@ export class Inventory extends GameObject {
             }
         ]
 
-        // react to hero picking up an item
+        // inventory reacts to hero picking up an item
         events.on("HERO_PICKS_UP_ITEM", this, data => {
             // show on screen
             this.nextId += 1;
@@ -43,8 +45,7 @@ export class Inventory extends GameObject {
         this.renderInventory();
     }
 
-    
-
+    // add child sprite for each inventory item
     renderInventory() {
 
         // remove stale UI images

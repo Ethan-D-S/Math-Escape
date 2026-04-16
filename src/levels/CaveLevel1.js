@@ -40,6 +40,8 @@ export class CaveLevel1 extends Level {
 
 
         this.walls = new Set();
+
+        //this.walls.add('64,64');
     }
 
     ready(){
