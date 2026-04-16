@@ -11,7 +11,12 @@ class Resources{
 
             cave: "/sprites/cave.png",
             caveGround: "/sprites/cave-ground.png",
-            exit: "/sprites/exit.png"
+            exit: "/sprites/exit.png",
+
+            // placeholder text box and tutorial box
+            tutorialBox: "/sprites/TutorialBox.png",
+            textBox: "/sprites/TutorialBox.png",
+            font: "/fonts/Retro Gaming.ttf"
 
         };
         

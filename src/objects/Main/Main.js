@@ -3,8 +3,9 @@ import { events } from "../../Events";
 import { GameObject } from "../../GameObject";
 import { Input } from "../../Input";
 import { Inventory } from "../Inventory/Inventory";
+import { TextBox } from "../TextBox/TextBox";
 
-// Main (with an M) is a manager object for game
+// Main (with an M) is a manager object for game.
 export class Main extends GameObject {
     constructor(){
         super({});
@@ -12,6 +13,7 @@ export class Main extends GameObject {
         this.input = new Input()
         this.camera = new Camera()
         this.inventory = new Inventory()
+        this.textbox = new TextBox()
     }
 
     ready(){
@@ -34,7 +36,10 @@ export class Main extends GameObject {
         this.level?.background.drawImage(ctx,0,0);
     }
 
+    // foreground elements drawn here
     drawForeground(ctx){
         this.inventory.draw(ctx, this.inventory.position.x, this.inventory.position.y);
+        //manual draw textbox, comment out to make it go away
+        this.textbox.draw(ctx, 0, 0);
     }
 }
