@@ -8,7 +8,7 @@ export class TextBox extends GameObject {
         super({
             position: new Vector2(10, 30)
         })
-        this.content = "Hello World"
+        this.content = "Hello World Hello World Hello World Hello World weehee"
         this.backdrop = new Sprite({
             resource: resources.images.textBox,
             // should be 256x64, played with for fun w/ custom text box
@@ -21,17 +21,37 @@ export class TextBox extends GameObject {
         this.backdrop.drawImage(ctx, drawPosX, drawPosY)
 
         // Draw text
-        ctx.font = "16px fontRetroGaming";
+        // change #px to make text larger or smaller
+        ctx.font = "10px fontRetroGaming";
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.fillStyle = "#hhh";
 
-        const MAX_WIDTH = 250;
+        const MAX_WIDTH = 185;
         const LINE_HEIGHT = 20;
         const PADDING_LEFT = 10;
         const PADDING_TOP = 70;
 
-        ctx.fillText(this.content, drawPosX+PADDING_LEFT, drawPosY+PADDING_TOP)
+        // make array of word segments for cleaner presentation
+        let words = this.content.split(" ");
+        let line = ""; // string drawn to canvas
+
+        for (let n = 0; n < words.length; n++) {
+            let testLine = line + words[n] + " ";
+            let metrics = ctx.measureText(testLine); // canvas text feature, how big is text
+            let testWidth = metrics.width;
+
+            // if the test line exceeds the max width, and its not the first word:
+            if (testWidth > MAX_WIDTH && n > 0) {
+                ctx.fillText(line, drawPosX + PADDING_LEFT, drawPosY + PADDING_TOP);
+                line = words[n] + " ";      // start line with current word
+                drawPosY += LINE_HEIGHT;    // move cursor down
+            } else {
+                line = testLine;
+            }
+        }
+
+        ctx.fillText(line, drawPosX+PADDING_LEFT, drawPosY+PADDING_TOP)
         
     }
 }
