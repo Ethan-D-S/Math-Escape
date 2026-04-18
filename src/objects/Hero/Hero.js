@@ -54,6 +54,7 @@ export class Hero extends GameObject {
         this.destinationPosition = this.position.duplicate();
         this.itemPickupTime = 0;
         this.itemPickupShell = null; // little item image to hold above head
+        this.isLocked = false;
 
         // react to picking up an item
         events.on("HERO_PICKS_UP_ITEM", this, data => {
@@ -61,13 +62,33 @@ export class Hero extends GameObject {
         })
     }
     
+    ready() {
+      // locks hero when text starts
+      events.on("START_TEXT_BOX", this, ()=> {
+        this.isLocked = true;
+      })
+      events.on("END_TEXT_BOX", this, ()=> {
+        this.isLocked = false;
+      })
+    }
 
     step(delta, root){
+
+      // if hero is locked, don't do anything on step
+      if (this.isLocked) {
+        return;
+      }
 
       // while in hero pickup time, no movement allowed
       if (this.itemPickupTime > 0){
         this.workOnItemPickup(delta);
         return;
+      }
+      // check for input
+      const input = root.input;
+      if (input?.getActionJustPressed("Space")){
+        console.log("ACTION")
+        events.emit("HERO_REQUESTS_ACTION");
       }
 
       // obj moving, location to move to, speed

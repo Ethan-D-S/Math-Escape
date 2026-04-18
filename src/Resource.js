@@ -15,8 +15,10 @@ class Resources{
 
             // placeholder text box and tutorial box
             tutorialBox: "/sprites/TutorialBox.png",
-            textBox: "/sprites/TutorialBox.png",
-            font: "/fonts/Retro Gaming.ttf"
+            textBox: "/sprites/text-box.png",
+            font: "/fonts/Retro Gaming.ttf",
+            // sprite font
+            fontWhite: "/sprites/sprite-font-white.png",
 
         };
         

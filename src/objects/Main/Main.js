@@ -13,7 +13,7 @@ export class Main extends GameObject {
         this.input = new Input()
         this.camera = new Camera()
         this.inventory = new Inventory()
-        this.textbox = new TextBox()
+        this.textbox = new TextBox("Hello")
     }
 
     ready(){
@@ -21,6 +21,8 @@ export class Main extends GameObject {
         events.on("CHANGE_LEVEL", this, newLevelInstance => {
             this.setLevel(newLevelInstance) // causes new level to be mounted, old will be destroyed
         })
+
+        events.on("HERO_REQUESTS_ACTION")
     }
 
     setLevel(newLevelInstance){

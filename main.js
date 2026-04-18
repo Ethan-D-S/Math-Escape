@@ -17,7 +17,9 @@ mainScene.setLevel(new CaveLevel1())
 
 // establish update and draw loops
 const update = (delta) => {
-  mainScene.stepEntry(delta, mainScene)
+  mainScene.stepEntry(delta, mainScene);
+  // refresh key input every frame
+  mainScene.input?.update();
 };
 const draw = () => {
 

@@ -1,18 +1,21 @@
+import { events } from "../../Events";
 import { GameObject } from "../../GameObject";
 import { resources } from "../../Resource";
 import { Sprite } from "../../Sprite";
 import { Vector2 } from "../../Vector2";
 
 export class TextBox extends GameObject {
-    constructor() {
+    // accept content
+    constructor(str) {
         super({
-            position: new Vector2(10, 30)
+            // change where the text box appears on screen
+            position: new Vector2(32, 112)
         })
-        this.content = "Hello World Hello World Hello World Hello World weehee"
+        this.content = str ?? "Text Here";
         this.backdrop = new Sprite({
             resource: resources.images.textBox,
-            // should be 256x64, played with for fun w/ custom text box
-            frameSize: new Vector2(185,185)
+            // should be 256x64 for def text box, 185x185 for tutorialbox
+            frameSize: new Vector2(256,64)
         })
     }
 
@@ -25,12 +28,12 @@ export class TextBox extends GameObject {
         ctx.font = "10px fontRetroGaming";
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.fillStyle = "#hhh";
+        ctx.fillStyle = "#fff"; // color of font, hhh for black
 
-        const MAX_WIDTH = 185;
+        const MAX_WIDTH = 250;
         const LINE_HEIGHT = 20;
         const PADDING_LEFT = 10;
-        const PADDING_TOP = 70;
+        const PADDING_TOP = 10;
 
         // make array of word segments for cleaner presentation
         let words = this.content.split(" ");
@@ -53,5 +56,14 @@ export class TextBox extends GameObject {
 
         ctx.fillText(line, drawPosX+PADDING_LEFT, drawPosY+PADDING_TOP)
         
+        // step(delta, root) {
+        //     const input = root.input;
+        //     if (input?.getActionJustPressed("Space")) {
+        //         // maybe show next page of text? use index of pages
+            
+        //         events.emit("END_TEXT_BOX");
+        //     }
+        // }
+
     }
 }
