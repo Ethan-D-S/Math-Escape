@@ -26,19 +26,27 @@ export class Main extends GameObject {
         })
 
         // Text Box handler on HERO_REQUESTS_ACTION
-        events.on("HERO_REQUESTS_ACTION", this, () => {
+        events.on("HERO_REQUESTS_ACTION", this, (withObject) => {
 
-            const textbox = new TextBox("Text!!!");
-            this.addChild(textbox);
-            events.emit("START_TEXT_BOX");
-            
-            // listener for ending text box
-            // endingSub is the events id created when END_TEXT_BOX subscription begins
-            const endingSub = events.on("END_TEXT_BOX", this, () => {
-                textbox.destroy();
-                // remove events callback
-                events.off(endingSub)
-            })
+            if (typeof withObject.getContent === "function") {
+
+                // get target object's content (like a string)
+                const content = withObject.getContent();
+                const textbox = new TextBox({
+                    // portrait here potentially
+                    string: content.string
+                });
+                this.addChild(textbox);
+                events.emit("START_TEXT_BOX");
+                
+                // listener for ending text box
+                // endingSub is the events id created when END_TEXT_BOX subscription begins
+                const endingSub = events.on("END_TEXT_BOX", this, () => {
+                    textbox.destroy();
+                    // remove events callback
+                    events.off(endingSub)
+                })
+            }
         })
     }
 

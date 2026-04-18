@@ -84,11 +84,20 @@ export class Hero extends GameObject {
         this.workOnItemPickup(delta);
         return;
       }
+
       // check for input
       const input = root.input;
       if (input?.getActionJustPressed("Space")){
-        //console.log("ACTION")
-        events.emit("HERO_REQUESTS_ACTION");
+
+        // look for object at next space in facing direction
+        const objAtPosition = this.parent.children.find(child => {
+          return child.position.matches(this.position.toNeighbor(this.facingDirection))
+        })
+        if (objAtPosition){
+          // emit request from object targeted
+          events.emit("HERO_REQUESTS_ACTION", objAtPosition);
+        }
+        
       }
 
       // obj moving, location to move to, speed

@@ -46,4 +46,10 @@ export class Rod extends GameObject {
         })
     }
 
+    getContent(){
+        return {
+            string: "I'm a rod."
+        }
+    }
+
 }

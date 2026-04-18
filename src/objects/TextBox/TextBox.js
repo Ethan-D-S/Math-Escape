@@ -6,14 +6,14 @@ import { Vector2 } from "../../Vector2";
 
 export class TextBox extends GameObject {
     // accept content
-    constructor(str) {
+    constructor(config={}) {
         super({
             // change where the text box appears on screen
             position: new Vector2(32, 112)
         });
 
         this.drawLayer = "HUD";
-        this.content = str ?? "Text Here";
+        this.content = config.string ?? "Default Text";
         this.backdrop = new Sprite({
             // Sprite image
             resource: resources.images.textBox,
