@@ -10,13 +10,25 @@ export class TextBox extends GameObject {
         super({
             // change where the text box appears on screen
             position: new Vector2(32, 112)
-        })
+        });
+
+        this.drawLayer = "HUD";
         this.content = str ?? "Text Here";
         this.backdrop = new Sprite({
+            // Sprite image
             resource: resources.images.textBox,
-            // should be 256x64 for def text box, 185x185 for tutorialbox
+            // Sprite size: should be 256x64 for def text box, 185x185 for tutorialbox
             frameSize: new Vector2(256,64)
         })
+    }
+
+    step(delta, root){
+        // listen for user input
+        const input = root.input;
+        if (input?.getActionJustPressed("Space")){
+            // destroy textbox
+            events.emit("END_TEXT_BOX");
+        }
     }
 
     drawImage(ctx, drawPosX, drawPosY){
@@ -30,12 +42,14 @@ export class TextBox extends GameObject {
         ctx.textBaseline = "top";
         ctx.fillStyle = "#fff"; // color of font, hhh for black
 
+        // text string dimensions
         const MAX_WIDTH = 250;
         const LINE_HEIGHT = 20;
+        // padding for text string
         const PADDING_LEFT = 10;
         const PADDING_TOP = 10;
 
-        // make array of word segments for cleaner presentation
+        // TEXT WRAPPING
         let words = this.content.split(" ");
         let line = ""; // string drawn to canvas
 

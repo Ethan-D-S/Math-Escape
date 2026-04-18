@@ -19,7 +19,7 @@ mainScene.setLevel(new CaveLevel1())
 const update = (delta) => {
   mainScene.stepEntry(delta, mainScene);
   // refresh key input every frame
-  mainScene.input?.update();
+  mainScene.input?.update();  // this allows game objects to check for key presses
 };
 const draw = () => {
 
@@ -38,7 +38,7 @@ const draw = () => {
   }
 
   // draw objects in the camera mounted scene
-  mainScene.draw(ctx, 0, 0);
+  mainScene.drawObjects(ctx);
 
   // restore canvas to original state
   ctx.restore();

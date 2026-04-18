@@ -11,6 +11,9 @@ export class Inventory extends GameObject {
             position: new Vector2(0, 1)
         });
 
+        // HUD layer
+        this.drawLayer = "HUD";
+
         // list of items w/ id
         this.nextId = 0;
         // starting with 2 items for testing purposes

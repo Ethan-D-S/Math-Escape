@@ -63,7 +63,7 @@ export class Hero extends GameObject {
     }
     
     ready() {
-      // locks hero when text starts
+      // locks hero movement when text starts
       events.on("START_TEXT_BOX", this, ()=> {
         this.isLocked = true;
       })
@@ -87,7 +87,7 @@ export class Hero extends GameObject {
       // check for input
       const input = root.input;
       if (input?.getActionJustPressed("Space")){
-        console.log("ACTION")
+        //console.log("ACTION")
         events.emit("HERO_REQUESTS_ACTION");
       }
 

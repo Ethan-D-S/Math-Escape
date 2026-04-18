@@ -10,6 +10,7 @@ export class Input {
         this.keys = {};
         this.lastKeys = {};
 
+        // param (e) for keyboard event
         document.addEventListener("keydown", (e) => {
 
             this.keys[e.code] = true;
@@ -50,11 +51,11 @@ export class Input {
     get direction(){
         return this.heldDirections[0];
     }
+
     // called every frame:
     update() {
         // copy of current keys
         this.lastKeys = {...this.keys};
-        
     }
 
     // check if key is just pressed, used by objects to check if keys entry is new

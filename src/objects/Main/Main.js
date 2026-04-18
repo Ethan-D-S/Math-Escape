@@ -9,23 +9,42 @@ import { TextBox } from "../TextBox/TextBox";
 export class Main extends GameObject {
     constructor(){
         super({});
+        // objects need to be added here to be in the draw() and delta time update() flow
         this.level = null;
         this.input = new Input()
         this.camera = new Camera()
-        this.inventory = new Inventory()
-        this.textbox = new TextBox("Hello")
     }
 
     ready(){
+
+        const inventory = new Inventory()
+        this.addChild(inventory);
+
         // whenever anything in the tree fires this event, a new level will load. (Exit, died, passage, etc,.)
         events.on("CHANGE_LEVEL", this, newLevelInstance => {
             this.setLevel(newLevelInstance) // causes new level to be mounted, old will be destroyed
         })
 
-        events.on("HERO_REQUESTS_ACTION")
+        // Text Box handler on HERO_REQUESTS_ACTION
+        events.on("HERO_REQUESTS_ACTION", this, () => {
+
+            const textbox = new TextBox("Text!!!");
+            this.addChild(textbox);
+            events.emit("START_TEXT_BOX");
+            
+            // listener for ending text box
+            // endingSub is the events id created when END_TEXT_BOX subscription begins
+            const endingSub = events.on("END_TEXT_BOX", this, () => {
+                textbox.destroy();
+                // remove events callback
+                events.off(endingSub)
+            })
+        })
     }
 
+    // Main handling of level changes
     setLevel(newLevelInstance){
+        // destroy level, move to new instance
         if (this.level){
             this.level.destroy();
         } 
@@ -38,10 +57,22 @@ export class Main extends GameObject {
         this.level?.background.drawImage(ctx,0,0);
     }
 
+    // draw non-hud elements
+    drawObjects(ctx){
+        this.children.forEach(child => {
+            if (child.drawLayer !== "HUD") {
+                child.draw(ctx, 0, 0);
+            }
+        })
+    }
+
     // foreground elements drawn here
     drawForeground(ctx){
-        this.inventory.draw(ctx, this.inventory.position.x, this.inventory.position.y);
-        //manual draw textbox, comment out to make it go away
-        this.textbox.draw(ctx, 0, 0);
+        // while drawing children, go by layers
+        this.children.forEach(child => {
+            if (child.drawLayer === "HUD") {
+                child.draw(ctx, 0, 0);
+            }
+        })
     }
 }
