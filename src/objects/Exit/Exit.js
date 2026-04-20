@@ -33,6 +33,13 @@ export class Exit extends GameObject {
             }
         })  
     }
+
+    getContent(){
+        return {
+            string: "This exit leads to: " + this.destination
+        }
+    }
+
 }
 /*
 

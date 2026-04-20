@@ -26,7 +26,9 @@ export class OutdoorLevel1 extends Level {
         })
         this.addChild(groundSprite);
           
-        const exit = new Exit(gridCells(6), gridCells(3))
+        const exit = new Exit(gridCells(6), gridCells(3), () => new CaveLevel1({
+            heroPosition: new Vector2(gridCells(3), gridCells(6))
+        }))
         this.addChild(exit);
 
         // spawn hero at hero start (if passed in by level change event), otherwise default        
@@ -55,11 +57,8 @@ export class OutdoorLevel1 extends Level {
 
     // listen for exit signal to change level
     ready(){
-        events.on("HERO_EXITS", this, () => {
-            events.emit("CHANGE_LEVEL", new CaveLevel1({
-                heroPosition: new Vector2(gridCells(3), gridCells(6))
-
-            }))
+        events.on("HERO_EXITS", this, destinationFactory => {
+            events.emit("CHANGE_LEVEL", destinationFactory())
         })
     }
 }

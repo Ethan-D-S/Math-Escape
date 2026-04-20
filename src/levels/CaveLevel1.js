@@ -31,6 +31,7 @@ export class CaveLevel1 extends Level {
         })
         this.addChild(ground)
 
+        // exit location, factory function returning a new level
         const exit = new Exit(gridCells(3), gridCells(5), () => new OutdoorLevel1())
         this.addChild(exit);
 
@@ -54,6 +55,7 @@ export class CaveLevel1 extends Level {
     ready(){
         // listen for HERO_EXITS signal from exit
         events.on("HERO_EXITS", this, destinationFactory => {
+            // destinationFactory() contains the info required by Main spin up the desired level, designated at exit declaration
             events.emit("CHANGE_LEVEL", destinationFactory())
         })
     }
