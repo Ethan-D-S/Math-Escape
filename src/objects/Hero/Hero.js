@@ -166,14 +166,14 @@ export class Hero extends GameObject {
         }
         
       }
-
+    
+    // item pickup
     onPickUpItem({image, position}) {
-      // ensure avatar lands on the item's position
-      this.destinationPosition = position.duplicate();
 
       // start pickup animation
       this.itemPickupTime = 1000; // ms
 
+      // shows "shell" of item being picked up for animation
       this.itemPickupShell = new GameObject({});
       this.itemPickupShell.addChild(new Sprite({
         resource: image,

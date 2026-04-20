@@ -43,6 +43,8 @@ export class Chest extends GameObject {
         // if chest is open, do nothing
         if (this.open) {
             return;
+
+            
         }
         // otherwise, open and update sprite
         this.open = true;
@@ -54,14 +56,17 @@ export class Chest extends GameObject {
         })
     }
 
-            // react to hero interaction
-            // text box: you opened me!
-            // trigger hero picks up item
-            // rod (later on key) added to inventory
-
-//     getContent(){
-//         return {
-//             string: "I am open: " + this.open
-//         }
-//     }
+// textbox
+    getContent(){
+        if (!this.open){
+            return {
+                // as box is opened
+                string: "score! a key!!"
+            }
+        }
+        return {
+            // box is already open
+            string: "I've been looted!"
+        }
+    }
 }

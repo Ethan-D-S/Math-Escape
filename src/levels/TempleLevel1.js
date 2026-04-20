@@ -28,20 +28,21 @@ export class TempleLevel1 extends Level {
         })
         this.addChild(groundSprite);
           
-        // place exit at vector2 location
+        // place objects
         const exit = new Exit(gridCells(18), gridCells(6))
         this.addChild(exit);
 
-        // spawn hero at hero start (if passed in by level change event), otherwise default        
-        this.heroStartPosition = params.heroPosition ?? DEFAULT_HERO_POSITION;
-        const hero = new Hero(this.heroStartPosition.x, this.heroStartPosition.y)
-        this.addChild(hero); // add body to hero
-        
         const chest = new Chest(gridCells(1), gridCells(5))
         this.addChild(chest);
 
         const door1 = new Door(gridCells(18), gridCells(4))
         this.addChild(door1);
+
+        // layer hero on the level last
+        // spawn hero at hero start (if passed in by level change event), otherwise default        
+        this.heroStartPosition = params.heroPosition ?? DEFAULT_HERO_POSITION;
+        const hero = new Hero(this.heroStartPosition.x, this.heroStartPosition.y)
+        this.addChild(hero); // add body to hero
 
         this.walls = new Set();
 
