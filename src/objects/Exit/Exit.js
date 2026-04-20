@@ -4,11 +4,17 @@ import { resources } from "../../Resource";
 import { Sprite } from "../../Sprite";
 import { Vector2 } from "../../Vector2";
 
+// Exit tracks hero position, and emits HERO_EXITS when hero steps on exit cell.
+// Exit's parent (level, usually) will handle the signal in its ready() function
+
 export class Exit extends GameObject {
-    constructor(x, y) {
+    // receive destination and pass into exit signal
+    constructor(x, y, destination) {
+        // exit receives a position for placement in level
         super({
             position: new Vector2(x,y)
         });
+        this.destination = destination;
         this.addChild(new Sprite({
             resource: resources.images.exit
         }))
@@ -23,8 +29,14 @@ export class Exit extends GameObject {
             const roundedHeroY = Math.round(pos.y);
             // compare rounded hero pos to current position
             if (roundedHeroX === this.position.x && roundedHeroY === this.position.y){
-                events.emit("HERO_EXITS")
+                events.emit("HERO_EXITS", this.destination)
             }
         })  
     }
 }
+/*
+
+
+
+
+*/

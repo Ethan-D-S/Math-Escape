@@ -111,7 +111,8 @@ export class Hero extends GameObject {
       this.tryEmitPosition()
     }
 
-    // 
+    // constantly emit position on each time step, this allows exit and others
+    // in the tree to track the hero's pos.
     tryEmitPosition(){
       // if hero has not moved, don't bother emitting event signals
       if(this.lastX === this.position.x && this.lastY === this.position.y){

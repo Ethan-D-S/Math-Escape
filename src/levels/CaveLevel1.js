@@ -8,6 +8,10 @@ import { resources } from "../Resource";
 import { Sprite } from "../Sprite";
 import { Vector2 } from "../Vector2";
 import { OutdoorLevel1 } from "./OutdoorLevel1";
+import { TestLevel1 } from "./Testlevel1";
+
+
+// Level 
 
 const DEFAULT_HERO_POSITION = new Vector2(gridCells(6), gridCells(5))
 
@@ -27,8 +31,11 @@ export class CaveLevel1 extends Level {
         })
         this.addChild(ground)
 
-        const exit = new Exit(gridCells(3), gridCells(5))
+        const exit = new Exit(gridCells(3), gridCells(5), () => new OutdoorLevel1())
         this.addChild(exit);
+
+        const exitToTest = new Exit(gridCells(3), gridCells(4), () => new TestLevel1())
+        this.addChild(exitToTest);
 
         // spawn hero at hero start (if passed in by level change event), otherwise default
         this.heroStartPosition = params.heroPosition ?? DEFAULT_HERO_POSITION;
@@ -45,10 +52,9 @@ export class CaveLevel1 extends Level {
     }
 
     ready(){
-        events.on("HERO_EXITS", this, () => {
-            events.emit("CHANGE_LEVEL", new OutdoorLevel1({
-                heroPosition: new Vector2(gridCells(6), gridCells(4))
-            }))
+        // listen for HERO_EXITS signal from exit
+        events.on("HERO_EXITS", this, destinationFactory => {
+            events.emit("CHANGE_LEVEL", destinationFactory())
         })
     }
 }

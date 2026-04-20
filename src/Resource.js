@@ -13,6 +13,8 @@ class Resources{
             caveGround: "/sprites/cave-ground.png",
             exit: "/sprites/exit.png",
 
+            testGround: "/sprites/test-room.png",
+
             // placeholder text box and tutorial box
             tutorialBox: "/sprites/TutorialBox.png",
             textBox: "/sprites/text-box.png",
