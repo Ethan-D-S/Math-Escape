@@ -18,7 +18,7 @@ export class TempleLevel1 extends Level {
     constructor(params={}) {
         super({});
         this.background = new Sprite({
-            resource: resources.images.cave,
+            resource: resources.images.templeBackGround,
             frameSize: new Vector2(320, 180)
         })
         

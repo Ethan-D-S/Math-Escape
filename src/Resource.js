@@ -14,6 +14,7 @@ class Resources{
             exit: "/sprites/exit.png",
 
             templeGround1: "/sprites/temple-ground1.png",
+            templeBackGround: "/sprites/temple-background.png",
 
             // placeholder text box and tutorial box
             tutorialBox: "/sprites/TutorialBox.png",
