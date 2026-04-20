@@ -13,7 +13,7 @@ class Resources{
             caveGround: "/sprites/cave-ground.png",
             exit: "/sprites/exit.png",
 
-            testGround: "/sprites/test-room.png",
+            templeGround1: "/sprites/temple-ground1.png",
 
             // placeholder text box and tutorial box
             tutorialBox: "/sprites/TutorialBox.png",
@@ -22,7 +22,9 @@ class Resources{
             // sprite font
             fontWhite: "/sprites/sprite-font-white.png",
 
-            chest: "/sprites/treasure-chest.png"
+            // interactable objects
+            chest: "/sprites/treasure-chest.png",
+            door: "/sprites/door.png",
         };
         
         //bucket to keep images

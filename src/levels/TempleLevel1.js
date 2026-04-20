@@ -1,6 +1,7 @@
 import { events } from "../Events";
 import { gridCells } from "../helpers/grid";
 import { Chest } from "../objects/Chest/chest";
+import { Door } from "../objects/Door/Door";
 import { Exit } from "../objects/Exit/exit";
 import { Hero } from "../objects/Hero/Hero";
 import { Level } from "../objects/Level/Level";
@@ -13,7 +14,7 @@ import { CaveLevel1 } from "./CaveLevel1";
 
 const DEFAULT_HERO_POSITION = new Vector2(gridCells(17), gridCells(6))
 
-export class TestLevel1 extends Level {
+export class TempleLevel1 extends Level {
     constructor(params={}) {
         super({});
         this.background = new Sprite({
@@ -22,7 +23,7 @@ export class TestLevel1 extends Level {
         })
         
         const groundSprite = new Sprite({
-            resource: resources.images.testGround,
+            resource: resources.images.templeGround1,
             frameSize: new Vector2(320, 180)
         })
         this.addChild(groundSprite);
@@ -39,10 +40,12 @@ export class TestLevel1 extends Level {
         const chest = new Chest(gridCells(1), gridCells(5))
         this.addChild(chest);
 
+        const door1 = new Door(gridCells(18), gridCells(4))
+        this.addChild(door1);
+
         this.walls = new Set();
 
         // // these values are manually placed based on image
-        // this.walls.add('64,48'); // tree
 
         // this.walls.add('64,64'); // squares
         // this.walls.add('64,80');

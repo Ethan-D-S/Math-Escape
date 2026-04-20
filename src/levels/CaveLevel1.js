@@ -8,7 +8,7 @@ import { resources } from "../Resource";
 import { Sprite } from "../Sprite";
 import { Vector2 } from "../Vector2";
 import { OutdoorLevel1 } from "./OutdoorLevel1";
-import { TestLevel1 } from "./Testlevel1";
+import { TempleLevel1 } from "./TempleLevel1";
 
 
 // Level 
@@ -35,7 +35,7 @@ export class CaveLevel1 extends Level {
         const exit = new Exit(gridCells(3), gridCells(5), () => new OutdoorLevel1())
         this.addChild(exit);
 
-        const exitToTest = new Exit(gridCells(3), gridCells(4), () => new TestLevel1())
+        const exitToTest = new Exit(gridCells(3), gridCells(4), () => new TempleLevel1())
         this.addChild(exitToTest);
 
         // spawn hero at hero start (if passed in by level change event), otherwise default
