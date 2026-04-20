@@ -22,6 +22,7 @@ class Resources{
             // sprite font
             fontWhite: "/sprites/sprite-font-white.png",
 
+            chest: "/sprites/treasure-chest.png"
         };
         
         //bucket to keep images

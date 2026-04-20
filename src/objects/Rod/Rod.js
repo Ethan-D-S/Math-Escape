@@ -23,7 +23,6 @@ export class Rod extends GameObject {
     ready() {
         // rod cares about hero position, because it can be picked up
         // this gets hero position back when hero moves
-        console.log("ROD IS READY")
         events.on("HERO_POSITION", this, pos => {
             const roundedHeroX = Math.round(pos.x);
             const roundedHeroY = Math.round(pos.y);

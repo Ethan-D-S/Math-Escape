@@ -1,5 +1,6 @@
 import { events } from "../Events";
 import { gridCells } from "../helpers/grid";
+import { Chest } from "../objects/Chest/chest";
 import { Exit } from "../objects/Exit/exit";
 import { Hero } from "../objects/Hero/Hero";
 import { Level } from "../objects/Level/Level";
@@ -34,7 +35,10 @@ export class TestLevel1 extends Level {
         this.heroStartPosition = params.heroPosition ?? DEFAULT_HERO_POSITION;
         const hero = new Hero(this.heroStartPosition.x, this.heroStartPosition.y)
         this.addChild(hero); // add body to hero
-          
+        
+        const chest = new Chest(gridCells(1), gridCells(5))
+        this.addChild(chest);
+
         this.walls = new Set();
 
         // // these values are manually placed based on image

@@ -39,10 +39,6 @@ export class Inventory extends GameObject {
             })
             this.renderInventory();
         })
-        // test remove from inventory with item timeout
-        // setTimeout(() => {
-        //     this.removeFromInventory(-2)
-        // }, 2000)
 
         // draw initial state
         this.renderInventory();
