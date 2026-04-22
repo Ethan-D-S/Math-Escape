@@ -18,22 +18,13 @@ export class Main extends GameObject {
         this.camera = new Camera()
 
         // GRID OVERLAY: TOGGLE HERE
-        this.showGrid = true;
+        this.showGrid = false;
     }
 
     ready(){
 
         const inventory = new Inventory()
         this.addChild(inventory);
-
-        // draw grid overlay for dev purposes, added to level to ensure anchoring
-        this.gridOverlay = new Sprite({
-            resource: resources.images.grid,
-            frameSize: new Vector2(320,180)
-        })
-        if (this.level && this.showGrid){
-            this.level.addChild(this.gridOverlay);
-        }
 
 
 
@@ -68,13 +59,29 @@ export class Main extends GameObject {
     }
 
     // Main handling of level changes
-    setLevel(newLevelInstance){
+    setLevel(newLevelInstance) {
         // destroy level, move to new instance
-        if (this.level){
+        if (this.level) {
             this.level.destroy();
-        } 
+        }
         this.level = newLevelInstance;
         this.addChild(this.level);
+
+        // draw grid overlay for dev purposes, added to level to ensure anchoring
+        this.gridOverlay = new Sprite({
+            resource: resources.images.grid,
+            frameSize: new Vector2(320, 180)
+        })
+        if (this.level && this.showGrid) {
+            this.level.addChild(this.gridOverlay);
+        }        // draw grid overlay for dev purposes, added to level to ensure anchoring
+        this.gridOverlay = new Sprite({
+            resource: resources.images.grid,
+            frameSize: new Vector2(320, 180)
+        })
+        if (this.level && this.showGrid) {
+            this.level.addChild(this.gridOverlay);
+        }
     }
 
     drawBackground(ctx){
