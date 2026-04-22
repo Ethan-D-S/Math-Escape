@@ -4,6 +4,7 @@ import { GameObject } from "../../GameObject";
 import { Input } from "../../Input";
 import { resources } from "../../Resource";
 import { Sprite } from "../../Sprite";
+import { Vector2 } from "../../Vector2";
 import { Inventory } from "../Inventory/Inventory";
 import { TextBox } from "../TextBox/TextBox";
 
@@ -15,12 +16,26 @@ export class Main extends GameObject {
         this.level = null;
         this.input = new Input()
         this.camera = new Camera()
+
+        // GRID OVERLAY: TOGGLE HERE
+        this.showGrid = true;
     }
 
     ready(){
 
         const inventory = new Inventory()
         this.addChild(inventory);
+
+        // draw grid overlay for dev purposes, added to level to ensure anchoring
+        this.gridOverlay = new Sprite({
+            resource: resources.images.grid,
+            frameSize: new Vector2(320,180)
+        })
+        if (this.level && this.showGrid){
+            this.level.addChild(this.gridOverlay);
+        }
+
+
 
         // whenever anything in the tree fires this event, a new level will load. (Exit, died, passage, etc,.)
         events.on("CHANGE_LEVEL", this, newLevelInstance => {
@@ -60,7 +75,6 @@ export class Main extends GameObject {
         } 
         this.level = newLevelInstance;
         this.addChild(this.level);
-
     }
 
     drawBackground(ctx){

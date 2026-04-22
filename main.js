@@ -45,7 +45,7 @@ const draw = () => {
 
   // draw anything above game world
   mainScene.drawForeground(ctx);
-
+  
 }
 
 // Start Game loop
