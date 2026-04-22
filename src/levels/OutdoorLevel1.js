@@ -31,13 +31,13 @@ export class OutdoorLevel1 extends Level {
         }))
         this.addChild(exit);
 
+        const rod = new Rod(gridCells(7), gridCells(6))
+        this.addChild(rod);
+        
         // spawn hero at hero start (if passed in by level change event), otherwise default        
         this.heroStartPosition = params.heroPosition ?? DEFAULT_HERO_POSITION;
         const hero = new Hero(this.heroStartPosition.x, this.heroStartPosition.y)
         this.addChild(hero); // add body to hero
-          
-        const rod = new Rod(gridCells(7), gridCells(6))
-        this.addChild(rod);
 
         this.walls = new Set();
 

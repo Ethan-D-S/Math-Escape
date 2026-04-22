@@ -3,6 +3,10 @@ class Resources{
         // fill with assets for game to use. For an image to be loaded, it must be in here.
         // should be replaced with an OOP approach
         this.toLoad = {
+
+            // dev grid
+            grid: "/sprites/grid.png",
+
             sky: "/sprites/sky.png",
             ground: "/sprites/ground.png",
             hero: "/sprites/hero-sheet.png",
@@ -23,7 +27,7 @@ class Resources{
             // sprite font
             fontWhite: "/sprites/sprite-font-white.png",
 
-            // interactable objects
+            // interact-able objects
             chest: "/sprites/treasure-chest.png",
             door: "/sprites/door.png",
         };

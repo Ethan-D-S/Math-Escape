@@ -46,7 +46,7 @@ export class Inventory extends GameObject {
 
     // add child sprite for each inventory item
     renderInventory() {
-
+        
         // remove stale UI images
         this.children.forEach(child => child.destroy())
 

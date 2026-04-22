@@ -2,6 +2,8 @@ import { Camera } from "../../Camera";
 import { events } from "../../Events";
 import { GameObject } from "../../GameObject";
 import { Input } from "../../Input";
+import { resources } from "../../Resource";
+import { Sprite } from "../../Sprite";
 import { Inventory } from "../Inventory/Inventory";
 import { TextBox } from "../TextBox/TextBox";
 
