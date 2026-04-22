@@ -44,7 +44,7 @@ export class OutdoorLevel1 extends Level {
         // these values are manually placed based on image
         this.walls.add('64,48'); // tree
 
-        this.walls.add('64,64'); // squares
+        this.walls.add(gridCells(4), gridCells(4)); // squares
         this.walls.add('64,80');
         this.walls.add('80,64');
         this.walls.add('80,80');

@@ -138,7 +138,7 @@ export class Hero extends GameObject {
       
         let nextX = this.destinationPosition.x;
         let nextY = this.destinationPosition.y;
-        const gridSize = 16;
+        const gridSize = gridCells(1);
       
         // these push out hero's destination position by 1 when keys are pressed
         if (input.direction === DOWN) {
@@ -159,7 +159,8 @@ export class Hero extends GameObject {
         }
         this.facingDirection = input.direction ?? this.facingDirection;
       
-        //Check if space is free
+        // Check if space is free
+        // should be able to use gridCells?
         if (isSpaceFree(root.level?.walls, nextX, nextY)){
           this.destinationPosition.x = nextX;
           this.destinationPosition.y = nextY;
