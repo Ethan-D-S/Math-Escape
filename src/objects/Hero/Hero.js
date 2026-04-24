@@ -126,6 +126,7 @@ export class Hero extends GameObject {
     tryMove(root) {
         const {input} = root;
 
+        // if there is no input direction, stand in appropriate dir
         if (!input.direction){
           
           if (this.facingDirection === LEFT) { this.body.animations.play("standLeft")};
@@ -133,6 +134,7 @@ export class Hero extends GameObject {
           if (this.facingDirection === UP) { this.body.animations.play("standUp")};
           if (this.facingDirection === DOWN) { this.body.animations.play("standDown")};
           
+          // exit tryMove
           return;
         }
       
@@ -160,7 +162,7 @@ export class Hero extends GameObject {
         this.facingDirection = input.direction ?? this.facingDirection;
       
         // Check if space is free
-        // should be able to use gridCells?
+        // check walls array from level, 
         if (isSpaceFree(root.level?.walls, nextX, nextY)){
           this.destinationPosition.x = nextX;
           this.destinationPosition.y = nextY;

@@ -10,7 +10,7 @@ import { Vector2 } from "../Vector2";
 import { CaveLevel1 } from "./CaveLevel1";
 
 
-const DEFAULT_HERO_POSITION = new Vector2(gridCells(6), gridCells(5))
+const DEFAULT_HERO_POSITION = new Vector2(gridCells(6), gridCells(4))
 
 export class OutdoorLevel1 extends Level {
     constructor(params={}) {
@@ -39,12 +39,13 @@ export class OutdoorLevel1 extends Level {
         const hero = new Hero(this.heroStartPosition.x, this.heroStartPosition.y)
         this.addChild(hero); // add body to hero
 
+        // Sets: contain only unique elements, in insertion order. No indexing
         this.walls = new Set();
 
         // these values are manually placed based on image
         this.walls.add('64,48'); // tree
-
-        this.walls.add(gridCells(4), gridCells(4)); // squares
+        let square = new Vector2(gridCells(4), gridCells(4))
+        //this.walls.add(gridCells(4), gridCells(4)); // squares
         this.walls.add('64,80');
         this.walls.add('80,64');
         this.walls.add('80,80');
