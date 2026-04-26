@@ -10,6 +10,7 @@ import { resources } from "../Resource";
 import { Sprite } from "../Sprite";
 import { Vector2 } from "../Vector2";
 import { CaveLevel1 } from "./CaveLevel1";
+import { MyceliumLevel1 } from "./Myceliumlevel1";
 
 
 const DEFAULT_HERO_POSITION = new Vector2(gridCells(17), gridCells(6))
@@ -29,8 +30,11 @@ export class TempleLevel1 extends Level {
         this.addChild(groundSprite);
           
         // place objects
-        const exit = new Exit(gridCells(18), gridCells(6))
-        this.addChild(exit);
+        const exitToCave = new Exit(gridCells(18), gridCells(6), () => new CaveLevel1())
+        this.addChild(exitToCave);
+
+        const exitToMycelium = new Exit(gridCells(9), gridCells(4), () => new MyceliumLevel1())
+        this.addChild(exitToMycelium)
 
         const chest = new Chest(gridCells(1), gridCells(5))
         this.addChild(chest);
@@ -49,24 +53,12 @@ export class TempleLevel1 extends Level {
         // // these values are manually placed based on image
 
         this.walls.add((gridCells(1), gridCells(5)));
-        // this.walls.add('64,80');
-        // this.walls.add('80,64');
-        // this.walls.add('80,80');
-
-        // this.walls.add('112,80'); // water
-        // this.walls.add('128,80');
-        // this.walls.add('144,80');
-        // this.walls.add('160,80');
     }
 
     // listen for exit signal to change level
     ready(){
-        events.on("HERO_EXITS", this, () => {
-            // change to CaveLevel1
-            events.emit("CHANGE_LEVEL", new CaveLevel1({
-                heroPosition: new Vector2(gridCells(3), gridCells(6))
-
-            }))
+        events.on("HERO_EXITS", this, destinationFactory => {
+            events.emit("CHANGE_LEVEL", destinationFactory())
         })
     }
 }

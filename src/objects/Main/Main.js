@@ -18,7 +18,7 @@ export class Main extends GameObject {
         this.camera = new Camera()
 
         // GRID OVERLAY: TOGGLE HERE
-        this.showGrid = true;
+        this.showGrid = false;
     }
 
     ready(){

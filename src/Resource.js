@@ -20,6 +20,9 @@ class Resources{
             templeGround1: "/sprites/temple-ground1.png",
             templeBackGround: "/sprites/temple-background.png",
 
+            myceliumGround1: "/sprites/mycelium_ground.png",
+            myceliumBackground: "/sprites/mycelium_background.png",
+
             // placeholder text box and tutorial box
             tutorialBox: "/sprites/TutorialBox.png",
             textBox: "/sprites/text-box.png",
