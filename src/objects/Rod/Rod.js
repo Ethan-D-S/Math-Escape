@@ -3,6 +3,73 @@ import { GameObject } from "../../GameObject";
 import { resources } from "../../Resource";
 import { Sprite } from "../../Sprite";
 import { Vector2 } from "../../Vector2";
+import { MathTextBox } from "../TextBox/MathTextBox.js";
+
+function generateMathProblem() { // Adding complexity of problems
+  const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  const type = rand(1, 5);
+
+  let question = "";
+  let answer = 0;
+
+  switch (type) {
+
+    // Addition
+    case 1: {
+      const a = rand(50, 500);
+      const b = rand(50, 500);
+      question = `${a} + ${b}`;
+      answer = a + b;
+      break;
+    }
+
+    // Subtraction
+    case 2: {
+      const a = rand(100, 600);
+      const b = rand(10, a);
+      question = `${a} - ${b}`;
+      answer = a - b;
+      break;
+    }
+
+    // Multiplication
+    case 3: {
+      const a = rand(5, 25);
+      const b = rand(5, 20);
+      question = `${a} × ${b}`;
+      answer = a * b;
+      break;
+    }
+
+    // Division
+    case 4: {
+      const b = rand(2, 12);
+      const answerVal = rand(5, 30);
+      const a = b * answerVal;
+      question = `${a} ÷ ${b}`;
+      answer = answerVal;
+      break;
+    }
+
+    // 
+    case 5: {
+      const a = rand(10, 50);
+      const b = rand(5, 20);
+      const c = rand(2, 10);
+
+      // Example: (a + b) × c
+      question = `(${a} + ${b}) × ${c}`;
+      answer = (a + b) * c;
+      break;
+    }
+  }
+
+  return {
+    question: "Solve: " + question,
+    answer
+  };
+}
 
 export class Rod extends GameObject {
     constructor(x,y) {
@@ -36,33 +103,30 @@ export class Rod extends GameObject {
     }
 
 onCollideWithHero(hero) {
+    // Solving puzzle while colliding with rod to obtainn rod.
     if (this.isBeingSolved) return;
     this.isBeingSolved = true;
 
     this.parent.isPaused = true;
 
-    // Create math problem
     const num1 = Math.floor(Math.random() * 10) + 1;
     const num2 = Math.floor(Math.random() * 10) + 1;
+    // Generate Math function:
+    
     const correctAnswer = num1 + num2;
 
-    const askQuestion = () => {
-        const input = prompt(`Solve: ${num1} + ${num2}`);
+    const box = new MathTextBox({
+        question: `Solve: ${num1} + ${num2}`,
+        correctAnswer,
+        onComplete: () => {
 
-        if (input === null) {
-            // player cancelled → unpause and allow retry later
-            this.parent.isPaused = false;
-            this.isBeingSolved = false;
-            return;
-        }
-
-        if (parseInt(input) === correctAnswer) {
-            // correct
             this.collectRod(hero);
 
-            if (this.parent.revealGates) {
-                this.parent.revealGates();
-            }
+
+            // IF each level opens gates and rods at as icons
+            // if (this.parent.revealGates) {
+            //     this.parent.revealGates();
+            // }
 
             events.emit("HERO_PICKS_UP_ITEM", {
                 image: resources.images.rod,
@@ -70,14 +134,11 @@ onCollideWithHero(hero) {
             });
 
             this.parent.isPaused = false;
-
-        } else {
-            alert("Wrong! Try again.");
-            askQuestion(); // retry
+            this.isBeingSolved = false;
         }
-    };
+    });
 
-    askQuestion();
+    this.parent.addChild(box);
 }
 
     getContent(){
