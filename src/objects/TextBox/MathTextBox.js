@@ -37,10 +37,10 @@ export class MathTextBox extends GameObject {
   }
 
   draw(ctx) {
-  const x = 40;
-  const y = 140;
-  const width = 260;
-  const height = 110;
+  const x = 60;
+  const y = 40;
+  const width = 186;
+  const height = 80;
 
   
   const gradient = ctx.createRadialGradient(
@@ -74,27 +74,26 @@ export class MathTextBox extends GameObject {
 
   
   ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
-  ctx.fillRect(x + 12, y + 60, width - 24, 28);
+  ctx.fillRect(x + 12, y + 40, width - 24, 28);
 
   
   ctx.strokeStyle = "rgba(180, 80, 255, 0.6)";
   ctx.lineWidth = 1;
-  ctx.strokeRect(x + 12, y + 60, width - 24, 28);
+  ctx.strokeRect(x + 12,y + 40, width - 24, 28);
 
   
   ctx.fillStyle = "#ffffff";
   ctx.font = "16px monospace";
-  ctx.fillText("> " + this.userInput, x + 18, y + 80);
+  ctx.fillText("= " + this.userInput, x + 18, y + 60);
 
   
   if (Math.floor(Date.now() / 500) % 2 === 0) {
     const textWidth = ctx.measureText("> " + this.userInput).width;
-    ctx.fillRect(x + 18 + textWidth + 2, y + 68, 6, 14);
+    ctx.fillRect(x + 10 + textWidth + 2, y + 48, 6, 14);
   }
 
   
   ctx.fillStyle = "rgba(200, 200, 255, 0.4)";
   ctx.font = "10px monospace";
-  ctx.fillText("Press ENTER to submit", x + 14, y + height - 8);
 }
 }
