@@ -29,11 +29,12 @@ export class MyceliumLevel1 extends Level {
         this.addChild(groundSprite);
           
         // place objects
-
+        const chest1 = new Chest(gridCells(8), gridCells(4))
+        this.addChild(chest1);
         
 
         // to temple
-        const exitToTemple = new Exit(gridCells(3), gridCells(4), () => new TempleLevel1())
+        const exitToTemple = new Exit(gridCells(2), gridCells(4), () => new TempleLevel1())
         this.addChild(exitToTemple);
 
         // layer hero on the level last
