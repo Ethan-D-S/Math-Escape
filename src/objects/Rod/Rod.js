@@ -104,7 +104,7 @@ export class Rod extends GameObject {
 
     this.parent.isPaused = true;
 
-    // Let's genrate this here
+    // Let's generate this here
     const problem = generateMathProblem();
 
     const box = new MathTextBox({

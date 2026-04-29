@@ -162,12 +162,11 @@ export class Hero extends GameObject {
         this.facingDirection = input.direction ?? this.facingDirection;
       
         // Check if space is free
-        // check walls array from level, 
-        if (isSpaceFree(root.level?.walls, nextX, nextY)){
+        // check walls set from level, 
+        if (isSpaceFree(root.level.walls, nextX, nextY)){
           this.destinationPosition.x = nextX;
           this.destinationPosition.y = nextY;
         }
-        
       }
     
     // item pickup

@@ -7,10 +7,9 @@ export const gridCells = n => {
 
 export const isSpaceFree = (walls, x, y) => {
 
-    //create a Vector2 containing cell coordinates in gridcells
-    const cell = new Vector2(gridCells(x),gridCells(y)); 
-    // check if there is a Wall entry for this spot
-    const isWallPresent = walls.has(cell);
+    // convert x and y to string format. Should be vector2
+    const str = `${x},${y}`;
+    const isWallPresent = walls.has(str);
 
-    return !isWallPresent;
+    return !isWallPresent;  // if wall is present, method will return false
 }

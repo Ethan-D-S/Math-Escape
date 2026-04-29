@@ -50,9 +50,8 @@ export class TempleLevel1 extends Level {
 
         this.walls = new Set();
 
-        // // these values are manually placed based on image
-
-        this.walls.add((gridCells(1), gridCells(5)));
+        // these values are manually placed based on image
+        
     }
 
     // listen for exit signal to change level

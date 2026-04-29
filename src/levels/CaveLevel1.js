@@ -49,7 +49,7 @@ export class CaveLevel1 extends Level {
 
         this.walls = new Set();
         // trying vector 2 in walls set...
-        this.walls.add(new Vector2(gridCells(3), gridCells(1)));
+        
         
     }
 
