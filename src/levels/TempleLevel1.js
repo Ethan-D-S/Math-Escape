@@ -51,20 +51,14 @@ export class TempleLevel1 extends Level {
         this.walls = new Set();
 
         this.blockCell(this.walls, 4, 3)
-    
-        // this is the way walls are manually added to level
-        //this.walls.add('64,48')
-        this.walls.add('64,64')
-        this.walls.add('64,80')
-        this.walls.add('80,80')
-        this.walls.add('96,80')
-        this.walls.add('112,80')
-        this.walls.add('128,80')
-        this.walls.add('80,48')
-        this.walls.add('96,48')
-        this.walls.add('112,48')
-        this.walls.add('128,48')
+        this.blockEdge(this.walls, 0,0, 13,0)
+        this.blockEdge(this.walls, 13,8, 0,8)
+        this.blockEdge(this.walls, 0,0, 0,8)
+        this.blockEdge(this.walls, 13,2, 19,2)
+        this.blockEdge(this.walls, 13,7, 18,7)
+        this.blockEdge(this.walls, 19,2, 19,7)
 
+        this.blockRectangle(this.walls, 4,3, 8,5)
 
     }
 
