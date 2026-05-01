@@ -50,8 +50,22 @@ export class TempleLevel1 extends Level {
 
         this.walls = new Set();
 
-        // these values are manually placed based on image
-        
+        this.blockCell(this.walls, 4, 3)
+    
+        // this is the way walls are manually added to level
+        //this.walls.add('64,48')
+        this.walls.add('64,64')
+        this.walls.add('64,80')
+        this.walls.add('80,80')
+        this.walls.add('96,80')
+        this.walls.add('112,80')
+        this.walls.add('128,80')
+        this.walls.add('80,48')
+        this.walls.add('96,48')
+        this.walls.add('112,48')
+        this.walls.add('128,48')
+
+
     }
 
     // listen for exit signal to change level

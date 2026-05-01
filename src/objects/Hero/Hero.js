@@ -51,10 +51,10 @@ export class Hero extends GameObject {
 
         // default facing direction: down
         this.facingDirection = DOWN;
-        this.destinationPosition = this.position.duplicate();
+        this.destinationPosition = this.position.duplicate(); // stay put by default
         this.itemPickupTime = 0;
         this.itemPickupShell = null; // little item image to hold above head
-        this.isLocked = false;
+        this.isLocked = false;  // if true, hero can't move. for use when text boxes are active
 
         // react to picking up an item
         events.on("HERO_PICKS_UP_ITEM", this, data => {
@@ -97,10 +97,9 @@ export class Hero extends GameObject {
           // emit request from object targeted
           events.emit("HERO_REQUESTS_ACTION", objAtPosition);
         }
-        
       }
 
-      // obj moving, location to move to, speed
+      // params: obj moving, location to move to, speed
       const distance = moveTowards(this, this.destinationPosition, 1);
       const hasArrived = distance <= 1; // flag for arrival, allow wiggle room of 1
 

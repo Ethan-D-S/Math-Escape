@@ -3,6 +3,7 @@ import { Vector2 } from './src/Vector2';
 import { GameLoop } from './src/GameLoop';
 import { Main } from './src/objects/Main/Main';
 import { CaveLevel1 } from './src/levels/CaveLevel1';
+import { TempleLevel1 } from './src/levels/TempleLevel1';
 
 // Get the canvas to draw to
 const canvas = document.querySelector("#game-canvas");
@@ -13,7 +14,7 @@ const mainScene = new Main({
   position: new Vector2(0,0)
 })
 //mainScene.setLevel(new OutdoorLevel1())
-mainScene.setLevel(new CaveLevel1())
+mainScene.setLevel(new TempleLevel1())
 
 // establish update and draw loops
 const update = (delta) => {

@@ -29,13 +29,13 @@ export class GameObject{
 
     // to be called before the first 'step', specific to each subclass
     ready(){
-        // 
+        // virtual: fleshed out in non-base-classes
     }
 
 
     // called every frame
     step(_delta) {
-        // specific code for this in non-base-classes
+        // virtual: fleshed out in non-base-classes
     }
 
     // basic draw method 

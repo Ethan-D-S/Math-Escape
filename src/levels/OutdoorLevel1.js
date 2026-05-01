@@ -43,7 +43,7 @@ export class OutdoorLevel1 extends Level {
         this.walls = new Set();
 
         // these values are manually placed based on image
-        this.walls.add('64,80');
+        this.walls.add('64,80'); // cells 4, 5
         this.walls.add('80,64');
         this.walls.add('80,80');
 
