@@ -7,6 +7,10 @@ import { Vector2 } from "../../Vector2";
 // DOOR functions like an exit, but requires a key, and has open/closed states like a chest.
 // Design-wise, most exits should be locked behind doors.
 
+// At this point, door is just a sprite
+// TODO: use exit logic to make doors work.
+// Doors move between rooms in the same level
+
 
 export class Door extends GameObject {
     constructor(x, y, destination) {
