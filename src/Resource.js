@@ -11,7 +11,7 @@ class Resources{
             ground: "/sprites/ground.png",
             hero: "/sprites/hero-sheet.png",
             shadow: "/sprites/shadow.png",
-            rod: "/sprites/rod.png",
+            rod: "/sprites/key.png",
 
             cave: "/sprites/cave.png",
             caveGround: "/sprites/cave-ground.png",
