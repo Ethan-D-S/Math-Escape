@@ -13,7 +13,6 @@ export class MathTextBox extends GameObject {
 
     this.userInput = "";
     this.attempts = 3; // Start with 3 chances
-    this.timer = 30000; // 30 seconds in milliseconds
 
     this.handleKeyPress = this.handleKeyPress.bind(this);
     document.addEventListener("keydown", this.handleKeyPress);
@@ -41,14 +40,6 @@ export class MathTextBox extends GameObject {
     }
   }
 
-  step(delta) {
-    this.timer -= delta;
-    if (this.timer <= 0) {
-      this.cleanup();
-      if (this.onFail) this.onFail();
-    }
-  }
-
   cleanup() {
     document.removeEventListener("keydown", this.handleKeyPress);
     this.destroy();
@@ -58,7 +49,7 @@ export class MathTextBox extends GameObject {
     const x = 60;
     const y = 40;
     const width = 186;
-    const height = 90;
+    const height = 80;
 
     const gradient = ctx.createRadialGradient(
       x + width / 2, y + height / 2, 10,
@@ -105,11 +96,5 @@ export class MathTextBox extends GameObject {
     ctx.fillStyle = this.attempts === 1 ? "#ff4444" : "rgba(200, 200, 255, 0.6)";
     ctx.font = "10px monospace";
     ctx.fillText("Attempts: " + this.attempts, x + 12, y + 76);
-
-    // Display timer
-    const timeLeft = Math.ceil(this.timer / 1000);
-    ctx.fillStyle = timeLeft <= 10 ? "#ff4444" : "rgba(200, 200, 255, 0.6)";
-    ctx.font = "10px monospace";
-    ctx.fillText("Time: " + timeLeft + "s", x + 12, y + 88);
   }
 }

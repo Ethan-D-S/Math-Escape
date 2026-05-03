@@ -4,6 +4,7 @@ import { resources } from "../../Resource";
 import { Sprite } from "../../Sprite";
 import { Vector2 } from "../../Vector2";
 import { MathTextBox } from "../TextBox/MathTextBox.js";
+import { TimerDisplay } from "../TextBox/TimerDisplay.js";
 
 // Track global rod count to scale difficulty
 let rodsCollectedCount = 0;
@@ -133,6 +134,16 @@ export class Rod extends GameObject {
     // Let's genrate this here
     const problem = generateMathProblem();
 
+    const timerDisplay = new TimerDisplay({
+      totalTime: 30000,
+      onTimeout: () => {
+        // Same as failing the math problem
+        this.parent.isPaused = false;
+        this.isBeingSolved = false;
+        timerDisplay.destroy();
+      }
+    });
+
     const box = new MathTextBox({
       question: problem.question,
       correctAnswer: problem.answer,
@@ -150,17 +161,20 @@ export class Rod extends GameObject {
 
         this.parent.isPaused = false;
         this.isBeingSolved = false;
+        timerDisplay.destroy();
       },
 
       // New fail handler
       onFail: () => {
         this.parent.isPaused = false;
         this.isBeingSolved = false;
+        timerDisplay.destroy();
         // Notice we do NOT call collectRod or emit the pickup event here.
         // The rod stays on the ground for them to try again later.
       }
     });
 
+    this.parent.addChild(timerDisplay);
     this.parent.addChild(box);
   }
 
