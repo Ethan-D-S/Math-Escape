@@ -5,11 +5,37 @@ import { Sprite } from "../../Sprite";
 import { Vector2 } from "../../Vector2";
 import { MathTextBox } from "../TextBox/MathTextBox.js";
 
+// Track global rod count to scale difficulty
+let rodsCollectedCount = 0;
+
 function generateMathProblem() {
   const rand = (min, max) =>
     Math.floor(Math.random() * (max - min + 1)) + min;
 
-  const type = rand(1, 5);
+  /**
+   * WEIGHTING ALGORITHM
+   * We assign a 'weight' to each case. Higher weight = higher chance.
+   * We shift these weights based on rodsCollectedCount.
+   */
+  const weights = [
+    Math.max(5, 40 - rodsCollectedCount * 5), // Case 1: Addition (Starts high, drops)
+    Math.max(5, 30 - rodsCollectedCount * 3), // Case 2: Subtraction
+    20 + rodsCollectedCount * 2,               // Case 3: Multiplication (Increases)
+    10 + rodsCollectedCount * 4,               // Case 4: Division (Increases)
+    5 + rodsCollectedCount * 6                 // Case 5: Expressions (Increases fast)
+  ];
+
+  const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+  let randomRoll = rand(0, totalWeight);
+  let type = 1;
+
+  for (let i = 0; i < weights.length; i++) {
+    if (randomRoll <= weights[i]) {
+      type = i + 1;
+      break;
+    }
+    randomRoll -= weights[i];
+  }
 
   let question = "";
   let answer = 0;
@@ -104,7 +130,7 @@ export class Rod extends GameObject {
 
     this.parent.isPaused = true;
 
-    // Let's generate this here
+    // Let's genrate this here
     const problem = generateMathProblem();
 
     const box = new MathTextBox({
@@ -112,6 +138,9 @@ export class Rod extends GameObject {
       correctAnswer: problem.answer,
 
       onComplete: () => {
+        // Increment difficulty counter on success
+        rodsCollectedCount++;
+
         this.collectRod(hero);
 
         events.emit("HERO_PICKS_UP_ITEM", {
@@ -121,6 +150,14 @@ export class Rod extends GameObject {
 
         this.parent.isPaused = false;
         this.isBeingSolved = false;
+      },
+
+      // New fail handler
+      onFail: () => {
+        this.parent.isPaused = false;
+        this.isBeingSolved = false;
+        // Notice we do NOT call collectRod or emit the pickup event here.
+        // The rod stays on the ground for them to try again later.
       }
     });
 
