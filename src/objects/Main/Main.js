@@ -74,13 +74,6 @@ export class Main extends GameObject {
         })
         if (this.level && this.showGrid) {
             this.level.addChild(this.gridOverlay);
-        }        // draw grid overlay for dev purposes, added to level to ensure anchoring
-        this.gridOverlay = new Sprite({
-            resource: resources.images.grid,
-            frameSize: new Vector2(320, 180)
-        })
-        if (this.level && this.showGrid) {
-            this.level.addChild(this.gridOverlay);
         }
     }
 
