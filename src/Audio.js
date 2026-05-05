@@ -14,11 +14,27 @@ const sounds = {
         volume: 0.3,
     }),
     templeAmbiance: new Howl({
-        src: ['/sounds/temple-ambiance.mp3'],
+        src: ['/sounds/cold-ambiance.mp3'],
         volume: 0.3,
     }),
 };
 
+let currentMusic = null;
+
 export function playSound(name){
     sounds[name]?.play();
+}
+
+export function playMusic(src){
+    if (currentMusic){
+        // stop what's already playing
+        currentMusic.stop();
+    }
+
+    currentMusic = new Howl({
+        src:[src],
+        loop: true,
+        volume: 0.6,
+    });
+    currentMusic.play();
 }
