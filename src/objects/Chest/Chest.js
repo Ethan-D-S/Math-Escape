@@ -3,6 +3,7 @@ import { GameObject } from "../../GameObject";
 import { resources } from "../../Resource";
 import { Sprite } from "../../Sprite";
 import { Vector2 } from "../../Vector2";
+import { playSound } from "../../Audio";
 
 export class Chest extends GameObject {
     constructor(x,y) {
@@ -54,6 +55,9 @@ export class Chest extends GameObject {
             image: resources.images.rod,
             position: this.position
         })
+
+        playSound('blip');
+
     }
 
 // textbox
