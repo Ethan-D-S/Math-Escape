@@ -23,6 +23,8 @@ class Resources{
             myceliumGround1: "/sprites/mycelium_ground.png",
             myceliumBackground: "/sprites/mycelium_background.png",
 
+            meadowGround1: "/sprites/meadow-ground.png",
+
             // placeholder text box and tutorial box
             tutorialBox: "/sprites/TutorialBox.png",
             textBox: "/sprites/text-box.png",
