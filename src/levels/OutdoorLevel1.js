@@ -1,3 +1,4 @@
+import { playMusic } from "../Audio";
 import { events } from "../Events";
 import { gridCells } from "../helpers/grid";
 import { Exit } from "../objects/Exit/exit";
@@ -25,7 +26,10 @@ export class OutdoorLevel1 extends Level {
             frameSize: new Vector2(320, 180)
         })
         this.addChild(groundSprite);
-          
+
+        this.musicSrc = '/sounds/main-music.mp3';
+        playMusic(this.musicSrc);  
+
         const exit = new Exit(gridCells(6), gridCells(3), () => new CaveLevel1({
             heroPosition: new Vector2(gridCells(3), gridCells(6))
         }))

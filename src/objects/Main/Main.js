@@ -32,7 +32,9 @@ export class Main extends GameObject {
         // whenever anything in the tree fires this event, a new level will load. (Exit, died, passage, etc,.)
         events.on("CHANGE_LEVEL", this, newLevelInstance => {
             this.setLevel(newLevelInstance) // causes new level to be mounted, old will be destroyed
-            playSound('ominousImpact');
+            
+            playSound('floorChange');
+
         })
 
         // Text Box handler on HERO_REQUESTS_ACTION

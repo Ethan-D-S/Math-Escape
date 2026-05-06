@@ -1,3 +1,4 @@
+import { playMusic } from "../Audio";
 import { events } from "../Events";
 import { gridCells } from "../helpers/grid";
 import { Chest } from "../objects/Chest/chest";
@@ -28,7 +29,10 @@ export class TempleLevel1 extends Level {
             frameSize: new Vector2(320, 180)
         })
         this.addChild(groundSprite);
-          
+        
+        this.musicSrc = '/sounds/main-music.mp3';
+        playMusic(this.musicSrc); 
+
         // place objects
         const exitToCave = new Exit(gridCells(18), gridCells(6), () => new CaveLevel1())
         this.addChild(exitToCave);

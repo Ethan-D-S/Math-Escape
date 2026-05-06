@@ -17,6 +17,10 @@ const sounds = {
         src: ['/sounds/cold-ambiance.mp3'],
         volume: 0.3,
     }),
+    floorChange: new Howl({
+        src: ['/sounds/floor-change.mp3'],
+        volume: 0.4,
+    })
 };
 
 let currentMusic = null;
